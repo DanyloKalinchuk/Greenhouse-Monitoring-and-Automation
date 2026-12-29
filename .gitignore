@@ -5,3 +5,5 @@ venv/
 **/migrations
 **/*.sql*
 /docs
+config/
+logs/

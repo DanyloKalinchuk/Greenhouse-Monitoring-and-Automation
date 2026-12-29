@@ -68,7 +68,7 @@ SENS_FRAME Radio_RF24::handle_communications(){
         this->radio.openReadingPipe(DATA_PIPE, (uint64_t)(MASTER_ID));
 
     }else if (curr_pipe == DATA_PIPE){
-        uint32_t sensor_data[SENSOR_DATA_SIZE];
+        uint8_t sensor_data[SENSOR_DATA_SIZE];
 
         this->radio.read(&sensor_data, sizeof(sensor_data));
         this->sensor_handle_data(sensor_data, &sens_frame);

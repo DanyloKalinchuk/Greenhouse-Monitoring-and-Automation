@@ -17,3 +17,11 @@ void Actuator::set_target(int16_t perf, uint8_t error){
     this->perf = perf;
     this->error = error;
 }
+
+uint8_t Actuator::get_perf(){
+	return this->perf;
+}
+
+uint8_t Actuator::get_error(){
+	return this->error;
+}

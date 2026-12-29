@@ -76,6 +76,23 @@ ActuatorManager::~ActuatorManager(){
     if (this->manager_thread.joinable()){
         this->manager_thread.join();
     }
+
+    std::vector<uint8_t> params;
+    
+    params.push_back(this->temp_act->get_perf());
+    params.push_back(this->temp_act->get_error());
+
+    params.push_back(this->hum_act->get_perf());
+    params.push_back(this->hum_act->get_error());
+
+    params.push_back(this->soil_moist_act->get_perf());
+    params.push_back(this->soil_moist_act->get_error());
+
+    params.push_back(this->co2_act->get_perf());
+    params.push_back(this->co2_act->get_error());
+
+
+    target_values::save_target_values(params);
 }
 
 void ActuatorManager::update_parameters(SENS_FRAME frame){

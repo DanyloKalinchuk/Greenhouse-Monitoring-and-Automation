@@ -6,6 +6,12 @@ file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/logs/test)
 
 include(FetchContent)
 
+if (defined ENV{SENSOR_NODE_OPTION})
+  set(SENSOR_NODE_OPTION "$ENV{SENSOR_NODE_OPTION}")
+else
+  set(SENSOR_NODE_OPTION "rf24")
+endif
+
 FetchContent_Declare(
   sdbus-cpp
   GIT_REPOSITORY https://github.com/Kistler-Group/sdbus-cpp
@@ -25,9 +31,17 @@ file(GLOB_RECURSE SCADA_SRC CONFIGURE_DEPENDS "src/master/scada/*.cpp")
 list(FILTER SCADA_SRC EXCLUDE REGEX ".*/tests/.*")
 
 add_executable(scada_process ${SCADA_SRC})
-target_compile_definitions(scada_process PRIVATE 
-  RADIO_OPTION_RF24
-)
+if ($SENSOR_NODE_OPTION == "rf24")
+  target_compile_definitions(scada_process PRIVATE 
+    RADIO_OPTION_RF24
+  )
+elseif ($SENSOR_NODE_OPTION == "ble")
+  target_compile_definitions(scada_process PRIVATE 
+    RADIO_OPTION_BLE
+  )
+else
+  message(SEND_ERROR "the sensor node option was not set; CMake")
+endif
 
 target_compile_options(scada_process PRIVATE -fcoroutines)
 target_link_libraries(scada_process rf24 pthread gpiod SDBusCpp::sdbus-c++)
@@ -39,8 +53,20 @@ enable_testing()
 add_executable(scada_tests ${SCADA_TEST_SRC})
 target_compile_definitions(scada_tests PRIVATE 
   LOGS_BASE_DIR="logs/test/"
-  RADIO_OPTION_RF24
 )
+
+if ($SENSOR_NODE_OPTION == "rf24")
+  target_compile_definitions(scada_tests PRIVATE 
+    RADIO_OPTION_RF24
+  )
+elseif ($SENSOR_NODE_OPTION == "ble")
+  target_compile_definitions(scada_tests PRIVATE 
+    RADIO_OPTION_BLE
+  )
+else
+  message(SEND_ERROR "the sensor node option was not set; CMake")
+endif
+
 target_compile_options(scada_tests PRIVATE -fcoroutines)
 target_link_libraries(scada_tests gtest rf24 pthread gpiod SDBusCpp::sdbus-c++)
 add_test(NAME ScadaTests COMMAND scada_tests)

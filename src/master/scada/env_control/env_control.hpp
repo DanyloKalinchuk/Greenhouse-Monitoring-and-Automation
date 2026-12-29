@@ -2,6 +2,7 @@
 #define ENV_CONTROL
 
 #include "actuator_manager/actuator_manager.hpp"
+#include "saves_handler/saves_handler.hpp"
 #include "../logger/logger.hpp"
 #include <chrono>
 #include <cstdint>
@@ -12,11 +13,15 @@
 #include <vector>
 #include <utility>
 #include <memory>
+#include <cstdlibs>
+#include <string>
 
 #ifdef RADIO_OPTION_RF24
 #include "../radio_comm/radio_rf24.hpp"
-#else
+#elifdef RADIO_OPTION_BLE
 #include "../radio_comm/radio_ble.hpp"
+#else
+#error "No radio node option provided; env_control.hpp"
 #endif
 
 #define ENV_CTRL_LOGS ("env_ctrl_logs.log") ///< Path to the log output file

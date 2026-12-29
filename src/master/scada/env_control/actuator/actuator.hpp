@@ -52,6 +52,9 @@ class Actuator {
      * \param error New error value
      */
     void set_target(int16_t perf, uint8_t error);
+
+    uint8_t get_perf();
+    uint8_t get_error();
 };
 
 #endif

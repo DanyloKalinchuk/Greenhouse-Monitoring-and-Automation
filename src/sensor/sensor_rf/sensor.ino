@@ -123,17 +123,17 @@ void loop() {
 
   if (timer2_flag){
     dht_data = dht.read();
-    uint32_t data_to_send[5];
+    uint8_t data_to_send[5];
 
     read_line(moist_line, &adc_raw);
-    uint32_t soil_moisture = (adc_raw * 100) / ADC_MAX_VAL;
+    uint8_t soil_moisture = (adc_raw * 100) / ADC_MAX_VAL;
 
     read_line(co2_line, &adc_raw);
-    uint32_t co2 = (adc_raw * 100) / ADC_MAX_VAL;
+    uint8_t co2 = (adc_raw * 100) / ADC_MAX_VAL;
 
-    data_to_send[0] = (uint32_t)(ms_ids.sensor);
-    data_to_send[1] = (uint32_t)(dht_data.humidity);
-    data_to_send[2] = (uint32_t)(dht_data.temperature);
+    data_to_send[0] = (uint8_t)(ms_ids.sensor);
+    data_to_send[1] = (uint8_t)(dht_data.humidity);
+    data_to_send[2] = (uint8_t)(dht_data.temperature);
     data_to_send[3] = co2;
     data_to_send[4] = soil_moisture;
 

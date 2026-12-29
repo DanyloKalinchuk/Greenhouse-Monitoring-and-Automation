@@ -39,11 +39,29 @@ EnvControl::EnvControl(std::unique_ptr<Actuator> temp_act, std::unique_ptr<Actua
 EnvControl::EnvControl(){
     Logger::get_instance()->log_out(ENV_CTRL_LOGS, "EnvControl starting...", MsgType::INFO);
 
+    std::vector<uint8_t> target_values;
+    uint8_t err = target_values::read_target_values(target_values);
+    if (err){
+        target_values.clear();
+
+        target_values.push_back(std::stoi(std::getenv("DEFAULT_TEMP_PERF")));
+        target_values.push_back(std::stoi(std::getenv("DEFAULT_TEMP_ERROR")));
+
+        target_values.push_back(std::stoi(std::getenv("DEFAULT_HUM_PERF")));
+        target_values.push_back(std::stoi(std::getenv("DEFAULT_HUM_ERROR")));
+
+        target_values.push_back(std::stoi(std::getenv("DEFAULT_SMOIST_PERF")));
+        target_values.push_back(std::stoi(std::getenv("DEFAULT_SMOIST_ERROR")));
+        
+        target_values.push_back(std::stoi(std::getenv("DEFAULT_CO2_PERF")));
+        target_values.push_back(std::stoi(std::getenv("DEFAULT_CO2_ERROR")));
+    }
+
     this->actuator_manager = std::make_unique<ActuatorManager>(
-        std::make_unique<Actuator>(10, 10),
-        std::make_unique<Actuator>(10, 10),
-        std::make_unique<Actuator>(10, 10),
-        std::make_unique<Actuator>(10, 10)
+        std::make_unique<Actuator>(target_values[0], target_values[1]),
+        std::make_unique<Actuator>(target_values[2], target_values[3]),
+        std::make_unique<Actuator>(target_values[4], target_values[5]),
+        std::make_unique<Actuator>(target_values[6], target_values[7])
     );
 
     Logger::get_instance()->log_out(ENV_CTRL_LOGS, "EnvControl started", MsgType::INFO);
