@@ -42,7 +42,7 @@ install_libs(){
 
     cd $pwd
 
-    if [[ ! -d "venv" ]]; then
+    if [[ ! -d "/venv/" ]]; then
         python -m venv venv
     fi
 
@@ -207,7 +207,7 @@ show_top(){
 
 help(){
     echo <<'HELP'
-help
+--help
     Use to see the commands description
 
 install
@@ -252,7 +252,7 @@ if [[ $# > 0 ]]; then
             help
             ;;
         *)
-            echo "Invalid command: "$1""
+            echo "Invalid command: "$1". Use --help to see available commands "
             ;;
     esac
 
