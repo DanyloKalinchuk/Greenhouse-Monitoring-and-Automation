@@ -132,8 +132,8 @@ start(){
         return
     fi
 
-    for pid in $(pids[@]); do
-        echo "$pid_names[$pid] pid: $(cat "$pid")"
+    for pid in "${pids[@]}"; do
+        echo "${pid_names[$pid]} pid: $(cat "$pid")"
     done
 
     echo "Done"
