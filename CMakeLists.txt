@@ -6,7 +6,7 @@ file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/logs/test)
 
 include(FetchContent)
 
-if (defined ENV{SENSOR_NODE_OPTION})
+if (DEFINED ENV{SENSOR_NODE_OPTION})
   set(SENSOR_NODE_OPTION "$ENV{SENSOR_NODE_OPTION}")
 else()
   set(SENSOR_NODE_OPTION "rf24")
