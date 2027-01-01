@@ -32,9 +32,7 @@ all_up(){
 }
 
 install_libs(){
-    if [[ ! -d "${LIBS_PATH}"]]; then
-        mkdir "${LIBS_PATH}"
-    fi
+    mkdir -p "${LIBS_PATH}"
 
     cd "${LIBS_PATH}"
 
@@ -61,29 +59,10 @@ status(){
 }
 
 setup_temp(){
-    if [[ ! -d ${TEMP_DIR_PATH} ]]; then
-        mkdir "${TEMP_DIR_PATH}"
-    fi
-
-    if [[ ! -d ${DJANGO_TEMP_DIR} ]]; then
-        mkdir "${DJANGO_TEMP_DIR}"
-    fi
-
-    if [[ ! -f ${DJANGO_PID} ]]; then
-        touch "${DJANGO_PID}"
-    fi
-
-    if [[ ! -f ${DJANGO_OUTPUT} ]]; then
-        touch "${DJANGO_OUTPUT}"
-    fi
-
-    if [[ ! -d ${SCADA_TEMP_DIR} ]]; then
-        mkdir "${SCADA_TEMP_DIR}"
-    fi
-
-    if [[ ! -f "${SCADA_PID}" ]]; then
-        touch "${SCADA_PID}"
-    fi
+    mkdir -p "$TEMP_DIR_PATH" "$DJANO_TEMP_DIR" "$SCADA_TEMP_DIR" \
+             "$LOGS_DIR_PATH" "$CONFIG_DIR_PATH" \
+             "$(dirname -- "$DJANGO_PID")" "$(dirname -- "$SCADA_PID")" &&
+    touch "$TARGET_VALUES_PATH" "$DJANGO_OUTPUT"
 }
 
 clear_temp(){
