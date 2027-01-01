@@ -232,7 +232,7 @@ top
 HELP
 }
 
-if [[$# > 0]]; then
+if [[ $# > 0 ]]; then
     case "$1" in
         start)
             shift
