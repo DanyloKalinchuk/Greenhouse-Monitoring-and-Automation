@@ -156,14 +156,14 @@ stop(){
     done
 
     if (($error)); then
-        echo "Master stoped"
-        clear_temp
-        unset DEBUG
-        return
+        echo "Something went wrong while stopping master"
+        status   
     fi
 
-    echo "Something went wrong while stopping master"
-    status
+    echo "Master stoped"
+    clear_temp
+    unset DEBUG
+    return
 }
 
 print_django_output(){
@@ -180,14 +180,14 @@ show_top(){
             case "$1" in
                 --django | -dj)
                     if process_up ${DJANGO_PID}; then
-                        top -H $(cat ${DJANGO_PID})
+                        top -p "$(cat ${DJANGO_PID})" -H
                     else
                         echo "Django process is DOWN"
                     fi
                     ;;
                 --scada | -sc)
                     if process_up ${SCADA_PID}; then
-                        top -H $(cat ${SCADA_PID})
+                        top -p "$(cat ${SCADA_PID})" -H
                     else 
                         echo "SCADA process is DOWN"
                     fi
