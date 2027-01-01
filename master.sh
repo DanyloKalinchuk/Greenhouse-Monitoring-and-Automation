@@ -140,7 +140,7 @@ start(){
 }
 
 stop(){
-    local error=0, pid, i
+    local error=0 pid i
 
     for pid in "${pids[@]}"; do
         process_up "$pid" || continue
@@ -152,14 +152,13 @@ stop(){
             sleep 0.1
         done
 
-        kill -0 "$pid" 2>/dev/null && error=1
+        kill -0 "$(cat "$pid")" 2>/dev/null && error=1
     done
-    
-    clear_temp
-    unset DEBUG
 
-    if $error; then
+    if (($error)); then
         echo "Master stoped"
+        clear_temp
+        unset DEBUG
         return
     fi
 
