@@ -27,7 +27,7 @@ namespace target_values{
      * \param out The pointer to the vector where the read values will be stored
      * \return 0 if the values were read succssesfully; 1 if an error occured
      */
-    uint8_t read_target_values(std::vector<uint8_t>* out);
+    uint8_t read_target_values(std::vector<uint8_t>& out);
 };
 
 #endif
