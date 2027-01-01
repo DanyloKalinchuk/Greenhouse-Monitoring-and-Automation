@@ -47,7 +47,7 @@ uint8_t target_values::read_target_values(std::vector<uint8_t>& out){
 
     if (saves_file.gcount() != static_cast<std::streamsize>(TARG_VAL_NUM)){
         std::string error_msg = "Invalid data size; stored: ";
-        error_msg += std::string(saves_file.gcount());
+        error_msg += std::to_string(saves_file.gcount());
 
         saves_file.clear();
 
