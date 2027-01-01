@@ -175,8 +175,8 @@ print_django_output(){
 }
 
 show_top(){
-    if $# > 0; then
-        while $# > 0; do
+    if (($# > 0)); then
+        while (($# > 0)); do
             case "$1" in
                 --django | -dj)
                     if process_up ${DJANGO_PID}; then
@@ -238,7 +238,7 @@ if [[ $# > 0 ]]; then
     case "$1" in
         start)
             shift
-            start $($#[@])
+            start "${#[@]}"
             ;;
         stop)
             stop
@@ -251,7 +251,7 @@ if [[ $# > 0 ]]; then
             ;;
         top)
             shift
-            show_top $($#[@])
+            show_top "${#[@]}"
             ;;
         --help)
             help
