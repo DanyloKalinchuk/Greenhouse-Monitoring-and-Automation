@@ -200,7 +200,7 @@ show_top(){
             shift
         done
     else
-        top -H $(cat $pids[@])
+        top -p $(cat $pids[@])
     fi
 }
 
@@ -223,6 +223,9 @@ stop
 status
     Use to see statuses of master's processes
 
+django_logs
+    Use to see Django server output
+
 top
     Use to display memory usage via top
     Parameters:
@@ -242,6 +245,9 @@ if [[ $# > 0 ]]; then
             ;;
         status)
             status
+            ;;
+        django_logs)
+            print_django_output
             ;;
         top)
             shift
