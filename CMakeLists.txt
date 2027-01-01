@@ -31,11 +31,11 @@ file(GLOB_RECURSE SCADA_SRC CONFIGURE_DEPENDS "src/master/scada/*.cpp")
 list(FILTER SCADA_SRC EXCLUDE REGEX ".*/tests/.*")
 
 add_executable(scada_process ${SCADA_SRC})
-if ($SENSOR_NODE_OPTION STREQUAL "rf24")
+if (SENSOR_NODE_OPTION STREQUAL "rf24")
   target_compile_definitions(scada_process PRIVATE 
     RADIO_OPTION_RF24
   )
-elseif ($SENSOR_NODE_OPTION STREQUAL "ble")
+elseif (SENSOR_NODE_OPTION STREQUAL "ble")
   target_compile_definitions(scada_process PRIVATE 
     RADIO_OPTION_BLE
   )
@@ -55,11 +55,11 @@ target_compile_definitions(scada_tests PRIVATE
   LOGS_BASE_DIR="logs/test/"
 )
 
-if ($SENSOR_NODE_OPTION STREQUAL "rf24")
+if (SENSOR_NODE_OPTION STREQUAL "rf24")
   target_compile_definitions(scada_tests PRIVATE 
     RADIO_OPTION_RF24
   )
-elseif ($SENSOR_NODE_OPTION STREQUAL "ble")
+elseif (SENSOR_NODE_OPTION STREQUAL "ble")
   target_compile_definitions(scada_tests PRIVATE 
     RADIO_OPTION_BLE
   )
