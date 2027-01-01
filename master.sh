@@ -200,7 +200,7 @@ show_top(){
             shift
         done
     else
-        top -p $(cat $pids[@])
+        top -p $(cat "{$pids[@]}")
     fi
 }
 
