@@ -8,9 +8,9 @@ include(FetchContent)
 
 if (defined ENV{SENSOR_NODE_OPTION})
   set(SENSOR_NODE_OPTION "$ENV{SENSOR_NODE_OPTION}")
-else
+else()
   set(SENSOR_NODE_OPTION "rf24")
-endif
+endif()
 
 FetchContent_Declare(
   sdbus-cpp
