@@ -168,7 +168,7 @@ stop(){
 
 print_django_output(){
     if process_up "${DJANGO_PID}"; then
-        ehco "$(cat ${DJANGO_OUTPUT})"
+        echo "$(cat ${DJANGO_OUTPUT})"
     else
         status
     fi
