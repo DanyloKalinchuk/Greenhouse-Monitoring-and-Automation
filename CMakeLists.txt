@@ -39,9 +39,9 @@ elseif ($SENSOR_NODE_OPTION == "ble")
   target_compile_definitions(scada_process PRIVATE 
     RADIO_OPTION_BLE
   )
-else
+else()
   message(SEND_ERROR "the sensor node option was not set; CMake")
-endif
+endif()
 
 target_compile_options(scada_process PRIVATE -fcoroutines)
 target_link_libraries(scada_process rf24 pthread gpiod SDBusCpp::sdbus-c++)
@@ -63,9 +63,9 @@ elseif ($SENSOR_NODE_OPTION == "ble")
   target_compile_definitions(scada_tests PRIVATE 
     RADIO_OPTION_BLE
   )
-else
+else()
   message(SEND_ERROR "the sensor node option was not set; CMake")
-endif
+endif()
 
 target_compile_options(scada_tests PRIVATE -fcoroutines)
 target_link_libraries(scada_tests gtest rf24 pthread gpiod SDBusCpp::sdbus-c++)
