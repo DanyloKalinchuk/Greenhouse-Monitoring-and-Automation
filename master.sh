@@ -24,11 +24,11 @@ all_up(){
 
     for pid in $pids; do
         if ! process_up $pid; then
-            {$err=1; break;}
+            return 1
         fi
     done
 
-    return $err
+    return 0
 }
 
 install_libs(){
