@@ -206,7 +206,7 @@ show_top(){
 }
 
 help(){
-    echo <<'HELP'
+    cat <<'HELP'
 --help
     Use to see the commands description
 
