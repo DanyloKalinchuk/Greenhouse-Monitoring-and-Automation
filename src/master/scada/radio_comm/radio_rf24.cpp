@@ -1,6 +1,6 @@
 #include "radio_rf24.hpp"
 
-void Radio_RF24::sensor_handle_data(uint32_t sensor_data[SENSOR_DATA_SIZE], SENS_FRAME* sens_frame){
+void Radio_RF24::sensor_handle_data(uint8_t sensor_data[SENSOR_DATA_SIZE], SENS_FRAME* sens_frame){
     sens_frame->sensor_id = sensor_data[0];
     sens_frame->humidity = sensor_data[1];
     sens_frame->temperature = sensor_data[2];
